@@ -842,9 +842,18 @@ div.single-buttons-wrapper .wp-block-button {
     letter-spacing: var(--wp--custom--heading--mono-klein--letter-spacing);
 }
 
+.wc-block-product {
+    display: flex;
+    flex-direction: column;
+}
+
+.wc-block-product .wp-block-product-showcase-variation-range {
+    margin-top: auto;
+}
+
 /* Produkttitel in Produktkarten (Produktsammlung, Schaufenster): ohne
    gewählten Stil "Klein" -- unabhängig davon, ob die Vorlage h2 oder h3
-   verwendet. Ein im Editor gewählter Stil geht vor. */
+   verwendet. Ein im Editor gewählter Stil geht vor. */  
 .wc-block-product .wp-block-post-title:not([class*="is-style-"]) {
     font-family: var(--wp--custom--heading--klein--font-family);
     font-size: var(--wp--custom--heading--klein--font-size);
