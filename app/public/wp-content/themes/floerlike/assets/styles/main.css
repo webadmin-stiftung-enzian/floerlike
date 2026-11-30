@@ -1135,6 +1135,10 @@ div.single-buttons-wrapper .wp-block-button {
     transform: scaleX(-1);
 }
 
+:is(.cb-carousel-block, .slider) img {
+    width: 100%;
+}
+
 /* Eigene Slider: Bedienelemente UNTER den Folien statt darüber. Im Slider-Block
    liegen sie auf einem grossen Bild; bei kleineren Inhalten (z. B. Grusskarten
    mit Preis darunter) würden sie den Inhalt verdecken. */
