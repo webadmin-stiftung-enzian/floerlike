@@ -223,6 +223,10 @@ add_action('wp_enqueue_scripts', function () {
     // Schritt-Auswahl (Karten mit Nummern-Knöpfen) in section.contact.event .steps
     $file = 'assets/js/step-selector.js';
     wp_enqueue_script('floerlike-step-selector', get_theme_file_uri($file), ['gsap'], filemtime(get_theme_file_path($file)), true);
+
+    // Sanft zu Ankern scrollen
+    $file = 'assets/js/smooth-anchors.js';
+    wp_enqueue_script('floerlike-smooth-anchors', get_theme_file_uri($file), [], filemtime(get_theme_file_path($file)), true);
 });
 
 // Akkordeon mit GSAP auf- und zuklappen -- das Skript nur dort laden, wo ein
