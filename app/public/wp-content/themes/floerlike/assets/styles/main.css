@@ -1,5 +1,5 @@
 h2 {
-    margin-block-end: 1.5rem !important;
+    margin-block-end: 3rem !important;
 }
 
 textPath {
@@ -853,7 +853,7 @@ div.single-buttons-wrapper .wp-block-button {
 
 /* Produkttitel in Produktkarten (Produktsammlung, Schaufenster): ohne
    gewählten Stil "Klein" -- unabhängig davon, ob die Vorlage h2 oder h3
-   verwendet. Ein im Editor gewählter Stil geht vor. */  
+   verwendet. Ein im Editor gewählter Stil geht vor. */
 .wc-block-product .wp-block-post-title:not([class*="is-style-"]) {
     font-family: var(--wp--custom--heading--klein--font-family);
     font-size: var(--wp--custom--heading--klein--font-size);
@@ -1262,6 +1262,95 @@ section.highlight .wp-block-cb-slide-v2>.block-editor-inner-blocks>.block-editor
     height: 100%;
 }
 
+section.contact.event .wp-block-columns {
+    padding: 6rem 3rem;
+}
+
+/* Schritt-Auswahl (assets/js/step-selector.js): Zeile 1 die runden Knöpfe,
+   durch Striche verbunden; Zeile 2 die Schritte (Gruppen in der Gruppe
+   .steps) als Kartenstapel -- alle in derselben Grid-Zelle, der Stapel ist so
+   hoch wie die längste Karte. Lage und Bewegung der Karten setzt das Skript
+   (GSAP). .step-selector setzt erst das Skript; ohne es (und im Editor)
+   stehen die Schritte normal untereinander. */
+section.contact.event .step-selector {
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 2rem;
+}
+
+section.contact.event .step-selector__nav {
+    display: flex;
+    align-items: center;
+}
+
+/* Rund, Optik von .button.outline (aktiv: .is-selected, gefüllt). */
+section.contact.event .step-selector__button.button {
+    flex: none;
+    width: 3.5rem;
+    height: 3.5rem;
+    padding: 0;
+    font-size: var(--wp--preset--font-size--l);
+    /* Ziffern mittig im Kreis: Flex statt des text-box-Zuschnitts der
+       Buttons, der auf Kleinbuchstaben ausgelegt ist */
+    display: inline-flex;
+    text-box: normal;
+}
+
+section.contact.event .step-selector__line {
+    flex: 1 1 auto;
+    min-width: 0.5rem;
+    height: 1px;
+    background-color: var(--wp--preset--color--main-1-pistachio-dark);
+}
+
+section.contact.event .step-selector .steps {
+    display: grid;
+    margin: 0;
+}
+
+/* Jede Karte: Fläche und Rand wie die Formularfelder daneben (.wpcf7),
+   Schrift wie Fliesstext gross (theme.json custom.heading.mittel).
+   Das Gruppen-Layout "Inhalt einschränken" gibt den Kindern eine
+   Maximalbreite und zentriert sie mit margin: auto !important -- die Karten
+   wären dann unterschiedlich breit, ihr Inhalt mittig. Deshalb hier
+   max-width: none und margin: 0 !important, für Karten und deren Inhalt. */
+section.contact.event .step-selector .steps>* {
+    grid-area: 1 / 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    box-sizing: border-box;
+    max-width: none;
+    margin: 0 !important;
+    padding: 2rem;
+    border: 1px solid var(--wp--preset--color--main-1-pistachio-dark);
+    border-radius: 0.75rem;
+    background-color: var(--wp--preset--color--main-1-pistachio-ultralight);
+    color: var(--wp--preset--color--main-1-pistachio-dark);
+    font-family: var(--wp--custom--heading--mittel--font-family);
+    font-size: var(--wp--preset--font-size--l);
+    font-weight: 300;
+    line-height: var(--wp--custom--heading--mittel--line-height);
+    letter-spacing: var(--wp--custom--heading--mittel--letter-spacing);
+}
+
+section.contact.event .step-selector .steps>*>* {
+    max-width: none;
+    margin: 0 !important;
+    font-size: var(--wp--preset--font-size--l);
+    text-align: left;
+}
+
+/* Überschrift der Karte in der Mono-Schrift der h4, gleich gross wie der
+   Text -- egal welche Ebene (h3, h4 …) im Editor gewählt ist. */
+section.contact.event .step-selector .steps>*>:is(h1, h2, h3, h4, h5, h6) {
+    font-family: var(--wp--custom--heading--mono-mittel--font-family);
+    font-size: var(--wp--custom--heading--mono-mittel--font-size);
+    font-weight: var(--wp--custom--heading--font-weight);
+    line-height: var(--wp--custom--heading--mono-mittel--line-height);
+    letter-spacing: var(--wp--custom--heading--mono-mittel--letter-spacing);
+}
 
 section.contact .wp-block-columns,
 section.category .wp-block-columns,
@@ -1285,18 +1374,32 @@ section.highlight :is(.swiper-slide, .wp-block-cb-slide-v2) .wp-block-columns>.w
     box-sizing: border-box;
 }
 
+section.contact .wp-block-columns {
+    gap: 3rem;
+}
+
+section.contact .wp-block-columns>.wp-block-column {
+    flex: 1 1 0;
+}
+
 /* section.highlight .wp-block-column:has(.wp-block-heading) {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
 } */
-
+section.contact .wp-block-columns>.wp-block-column,
 section.cta .wp-block-columns>.wp-block-column {
     height: auto;
     display: flex;
-    align-items: center;
+    align-items: left;
     position: relative;
     align-self: stretch;
+}
+
+section.contact .wp-block-columns>.wp-block-column {
+    flex-direction: column;
+    padding: 3rem 3rem 1.5rem 3rem;
+    border-radius: 1rem;
 }
 
 section.cta .wp-block-stiftung-enzian-img-svg-block {
@@ -1352,7 +1455,7 @@ section.cta .cta-message div.wp-block-buttons {
     align-items: center;
 }
 
-.highlight-img-wrapper > figure {
+.highlight-img-wrapper>figure {
     margin: 0;
 }
 
@@ -2850,7 +2953,7 @@ div.wp-block-woocommerce-order-confirmation-status {
     width: 100%;
     min-height: 3rem;
     padding: 0.75rem 1rem;
-    border: 1px solid var(--wp--preset--color--main-1-pistachio-light);
+    border: 1px solid var(--wp--preset--color--main-2-deluge-light);
     border-radius: 0.75rem;
     background-color: var(--wp--preset--color--neutral-light);
     color: var(--wp--preset--color--main-1-pistachio-dark);

@@ -219,6 +219,10 @@ add_action('wp_enqueue_scripts', function () {
 
     $file = 'assets/js/accordion-animation.js';
     wp_register_script('floerlike-accordion-animation', get_theme_file_uri($file), ['gsap'], filemtime(get_theme_file_path($file)), true);
+
+    // Schritt-Auswahl (Karten mit Nummern-Knöpfen) in section.contact.event .steps
+    $file = 'assets/js/step-selector.js';
+    wp_enqueue_script('floerlike-step-selector', get_theme_file_uri($file), ['gsap'], filemtime(get_theme_file_path($file)), true);
 });
 
 // Akkordeon mit GSAP auf- und zuklappen -- das Skript nur dort laden, wo ein
