@@ -23,7 +23,7 @@ import {
 	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis -- ditto.
 	__experimentalLetterSpacingControl as LetterSpacingControl,
 } from '@wordpress/block-editor';
-import { Panel, PanelBody, PanelRow, ColorPalette, Button, ToggleControl, RadioControl, RangeControl, TextControl, FontSizePicker, FocalPointPicker, Placeholder, Spinner, Notice } from '@wordpress/components';
+import { Panel, PanelBody, PanelRow, ColorPalette, Button, ToggleControl, RadioControl, RangeControl, TextControl, FontSizePicker, FocalPointPicker, SelectControl, Placeholder, Spinner, Notice } from '@wordpress/components';
 import { background, image as imageIcon } from '@wordpress/icons';
 import { useEffect, useState } from '@wordpress/element';
 import apiFetch from '@wordpress/api-fetch';
@@ -311,6 +311,7 @@ export default function Edit( { attributes, setAttributes } ) {
 	const blockProps = useBlockProps();
 	const {
 		'fg-type': fgType,
+		'aspect-ratio': aspectRatio,
 		'img-url': imgUrl,
 		'img-alt': imgAlt,
 		'img-id': imgId,
@@ -622,10 +623,47 @@ export default function Edit( { attributes, setAttributes } ) {
 		</>
 	);
 
+	// Seitenverhältnis: leer = wie das Vordergrundbild (falls eins mit
+	// bekannter Grösse da ist), sonst das feste Format aus style.scss.
+	const imageRatio = isPixelForeground && imgWidth && imgHeight ? `${ imgWidth } / ${ imgHeight }` : undefined;
+	const reducedImageRatio = () => {
+		const gcd = ( a, b ) => ( b ? gcd( b, a % b ) : a );
+		const divisor = gcd( imgWidth, imgHeight );
+		return `${ imgWidth / divisor }:${ imgHeight / divisor }`;
+	};
+	const aspectRatioOptions = [
+		{
+			label: imageRatio
+				? sprintf( __( 'Wie Vordergrundbild (%s)', 'img-svg-block' ), reducedImageRatio() )
+				: __( 'Standard (4:3)', 'img-svg-block' ),
+			value: '',
+		},
+		{ label: __( 'Quadrat (1:1)', 'img-svg-block' ), value: '1/1' },
+		{ label: __( 'Quer 4:3', 'img-svg-block' ), value: '4/3' },
+		{ label: __( 'Quer 3:2', 'img-svg-block' ), value: '3/2' },
+		{ label: __( 'Quer 16:9', 'img-svg-block' ), value: '16/9' },
+		{ label: __( 'Hoch 3:4', 'img-svg-block' ), value: '3/4' },
+		{ label: __( 'Hoch 2:3', 'img-svg-block' ), value: '2/3' },
+		{ label: __( 'Hoch 9:16', 'img-svg-block' ), value: '9/16' },
+	];
+
 	return (
 		<>
 			<InspectorControls>
 				<Panel>
+					<PanelBody title={ __( 'Format', 'img-svg-block' ) } initialOpen={ true }>
+						<SelectControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __( 'Seitenverhältnis', 'img-svg-block' ) }
+							help={ aspectRatio && isPixelForeground
+								? __( 'Das Bild wird auf das Format zugeschnitten – mit dem Fokuspunkt wählst du den Ausschnitt.', 'img-svg-block' )
+								: undefined }
+							value={ aspectRatio || '' }
+							options={ aspectRatioOptions }
+							onChange={ ( value ) => setAttributes( { 'aspect-ratio': value } ) }
+						/>
+					</PanelBody>
 					<PanelBody title={ __( 'Hintergrund', 'img-svg-block' ) } icon={ background } initialOpen={ true }>
 						<PanelRow>
 							<ToggleControl
@@ -868,7 +906,10 @@ export default function Edit( { attributes, setAttributes } ) {
 				{ ...blockProps }
 				style={ {
 					...blockProps.style,
-					aspectRatio: isPixelForeground && imgWidth && imgHeight ? `${ imgWidth } / ${ imgHeight }` : undefined,
+					// Ein gewähltes Format gilt auch dort, wo der Block sonst die
+					// Höhe seines Elternelements übernähme (height: 100 %).
+					aspectRatio: aspectRatio ? aspectRatio.replace( '/', ' / ' ) : imageRatio,
+					height: aspectRatio ? 'auto' : undefined,
 				} }
 			>
 				{ ! hasForeground ? (

@@ -13,6 +13,10 @@
       "type": "string",
       "default": "pixel"
     },
+    "aspect-ratio": {
+      "type": "string",
+      "default": ""
+    },
     "img-url": {
       "type": "string"
     },

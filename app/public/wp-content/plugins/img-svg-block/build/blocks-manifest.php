@@ -18,6 +18,10 @@ return array(
 				'type' => 'string',
 				'default' => 'pixel'
 			),
+			'aspect-ratio' => array(
+				'type' => 'string',
+				'default' => ''
+			),
 			'img-url' => array(
 				'type' => 'string'
 			),
