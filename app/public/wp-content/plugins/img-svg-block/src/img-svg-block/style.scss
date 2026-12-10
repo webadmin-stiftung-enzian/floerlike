@@ -12,6 +12,21 @@
 	aspect-ratio: 4 / 3; // fallback until the real image dimensions are known
 	height: 100%;
 
+	// Ausrichtung bei schmalerer Breite. !important, weil ein "constrained"
+	// Gruppen-Layout seinen Kindern sonst margin: auto !important aufzwingt.
+	&.is-width-align-left {
+		margin-left: 0 !important;
+		margin-right: auto !important;
+	}
+	&.is-width-align-center {
+		margin-left: auto !important;
+		margin-right: auto !important;
+	}
+	&.is-width-align-right {
+		margin-left: auto !important;
+		margin-right: 0 !important;
+	}
+
 	// .img-svg-block__shape, .img-svg-block__mask-wrapper and
 	// .img-svg-block__image--svg get all of their positioning/masking rules
 	// inline (position, inset, mask-*, transform) since those depend on

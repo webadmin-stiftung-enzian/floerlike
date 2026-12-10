@@ -795,8 +795,20 @@ if ( preg_match( '#^(\d+)/(\d+)$#', $aspect_ratio, $ratio ) && (int) $ratio[1] &
 	$wrapper_style = sprintf( 'aspect-ratio: %d / %d;', (int) $img_width, (int) $img_height );
 }
 
+// Breite: kleiner als 100 % wird der Block wirklich schmaler (nicht nur
+// optisch wie bei "Größe"), die Höhe folgt über das Seitenverhältnis.
+$width         = (int) ( $attributes['width'] ?? 100 );
+$wrapper_class = '';
+if ( $width > 0 && $width < 100 ) {
+	$wrapper_style  = preg_replace( '/\s*(width|height): [^;]+;/', '', $wrapper_style );
+	$wrapper_style .= sprintf( ' width: %d%%; height: auto;', $width );
+	$width_align    = in_array( $attributes['width-align'] ?? '', array( 'left', 'right' ), true ) ? $attributes['width-align'] : 'center';
+	$wrapper_class  = 'is-width-align-' . $width_align;
+}
+
 $wrapper_attributes = get_block_wrapper_attributes( array(
-	'style' => $wrapper_style,
+	'class' => $wrapper_class,
+	'style' => trim( $wrapper_style ),
 ) );
 ?>
 <figure <?php echo $wrapper_attributes; ?>>
@@ -904,7 +916,12 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 			}
 		}
 
-		$textpath_style = '';
+		// Wächst und schrumpft mit dem Vordergrund ("Größe"), damit der Text auf ihm liegen bleibt.
+		$textpath_style = sprintf(
+			'transform: scale(%1$s); transform-origin: %2$s;',
+			img_svg_block_scale_factor( $fg_svg_scale ),
+			img_svg_block_focal_point_position( $fg_focal_point )
+		);
 		foreach ( $textpath_styles as $property => $value ) {
 			$textpath_style .= sprintf( '%s: %s;', $property, $value );
 		}
@@ -929,6 +946,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 				class="img-svg-block__textpath"
 				src="<?php echo esc_url( $fg_textpath_url ); ?>"
 				alt="<?php echo esc_attr( $fg_textpath_alt ); ?>"
+				style="<?php echo esc_attr( img_svg_block_fit_style( $fg_focal_point, $fg_svg_scale ) ); ?>"
 			/>
 		<?php endif; ?>
 	<?php endif; ?>

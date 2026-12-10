@@ -17,6 +17,14 @@
 			"type": "string",
 			"default": ""
 		},
+		"width": {
+			"type": "number",
+			"default": 100
+		},
+		"width-align": {
+			"type": "string",
+			"default": "center"
+		},
 		"img-url": {
 			"type": "string"
 		},

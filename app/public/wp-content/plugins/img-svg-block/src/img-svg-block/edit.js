@@ -308,10 +308,11 @@ const InlineSvg = ( { className, markup, isLoading, alt, style } ) => {
  * @return {Element} Element to render.
  */
 export default function Edit( { attributes, setAttributes } ) {
-	const blockProps = useBlockProps();
 	const {
 		'fg-type': fgType,
 		'aspect-ratio': aspectRatio,
+		width,
+		'width-align': widthAlign,
 		'img-url': imgUrl,
 		'img-alt': imgAlt,
 		'img-id': imgId,
@@ -341,6 +342,12 @@ export default function Edit( { attributes, setAttributes } ) {
 		'svg-scale': svgScale,
 		'svg-focal-point': svgFocalPoint,
 	} = attributes;
+
+	// Kleiner als 100 %: der Block wird wirklich schmaler, nicht nur optisch.
+	const isNarrow = width > 0 && width < 100;
+	const blockProps = useBlockProps( {
+		className: isNarrow ? `is-width-align-${ widthAlign || 'center' }` : undefined,
+	} );
 
 	const [ palette, fontFamilySetting, fontSizeSetting ] = useSettings(
 		'color.palette',
@@ -395,6 +402,9 @@ export default function Edit( { attributes, setAttributes } ) {
 	// Whatever the block styles, the file must stop dictating — see
 	// `takeOverProperty` in `inline-svg.js`.
 	const textpathStyle = {
+		// Wächst und schrumpft mit dem Vordergrund ("Größe"), damit der Text auf ihm liegen bleibt.
+		transform: `scale(${ scaleToFactor( fgSvgScale ) })`,
+		transformOrigin: focalPointToPosition( fgFocalPoint ),
 		color: safeCssValue( fgTextpathColor ),
 		fontFamily: safeCssValue( fgTextpathFontFamily ),
 		fontSize: safeCssValue( fgTextpathFontSize ),
@@ -558,7 +568,12 @@ export default function Edit( { attributes, setAttributes } ) {
 	);
 
 	const textpathLayer = textpathSvg.hasError ? (
-		<img className="img-svg-block__textpath" src={ fgTextpathUrl } alt={ fgTextpathAlt || '' } />
+		<img
+			className="img-svg-block__textpath"
+			src={ fgTextpathUrl }
+			alt={ fgTextpathAlt || '' }
+			style={ buildFitStyle( { focalPoint: fgFocalPoint, scale: fgSvgScale } ) }
+		/>
 	) : (
 		<InlineSvg
 			className="img-svg-block__textpath img-svg-block__inline-svg"
@@ -663,6 +678,31 @@ export default function Edit( { attributes, setAttributes } ) {
 							options={ aspectRatioOptions }
 							onChange={ ( value ) => setAttributes( { 'aspect-ratio': value } ) }
 						/>
+						<RangeControl
+							__nextHasNoMarginBottom
+							__next40pxDefaultSize
+							label={ __( 'Breite (%)', 'img-svg-block' ) }
+							help={ __( 'Verkleinert den ganzen Block samt Hintergrund und Textpfad – der Platz drumherum passt sich an.', 'img-svg-block' ) }
+							value={ width ?? 100 }
+							onChange={ ( value ) => setAttributes( { width: value ?? 100 } ) }
+							min={ 10 }
+							max={ 100 }
+							step={ 5 }
+						/>
+						{ isNarrow && (
+							<SelectControl
+								__nextHasNoMarginBottom
+								__next40pxDefaultSize
+								label={ __( 'Ausrichtung', 'img-svg-block' ) }
+								value={ widthAlign || 'center' }
+								options={ [
+									{ label: __( 'Links', 'img-svg-block' ), value: 'left' },
+									{ label: __( 'Mitte', 'img-svg-block' ), value: 'center' },
+									{ label: __( 'Rechts', 'img-svg-block' ), value: 'right' },
+								] }
+								onChange={ ( value ) => setAttributes( { 'width-align': value } ) }
+							/>
+						) }
 					</PanelBody>
 					<PanelBody title={ __( 'Hintergrund', 'img-svg-block' ) } icon={ background } initialOpen={ true }>
 						<PanelRow>
@@ -915,8 +955,9 @@ export default function Edit( { attributes, setAttributes } ) {
 					// Breite wird dafür fest: in einem Flex-Container schrumpfte
 					// der Block sonst auf seinen (absolut liegenden) Inhalt -- 0.
 					aspectRatio: aspectRatio ? aspectRatio.replace( '/', ' / ' ) : imageRatio,
-					width: aspectRatio ? '100%' : undefined,
-					height: aspectRatio ? 'auto' : undefined,
+					// Mit gewählter Breite folgt die Höhe ihr über das Seitenverhältnis.
+					width: isNarrow ? `${ width }%` : ( aspectRatio ? '100%' : undefined ),
+					height: aspectRatio || isNarrow ? 'auto' : undefined,
 				} }
 			>
 				{ ! hasForeground ? (

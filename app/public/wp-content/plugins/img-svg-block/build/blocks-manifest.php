@@ -22,6 +22,14 @@ return array(
 				'type' => 'string',
 				'default' => ''
 			),
+			'width' => array(
+				'type' => 'number',
+				'default' => 100
+			),
+			'width-align' => array(
+				'type' => 'string',
+				'default' => 'center'
+			),
 			'img-url' => array(
 				'type' => 'string'
 			),
