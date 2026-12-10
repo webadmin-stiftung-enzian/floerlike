@@ -249,7 +249,7 @@ div.single-buttons-wrapper .wp-block-button>.wp-block-button__link::before {
 }
 
 .wp-block-list li::before {
-    --icon: url("../files/icon_flower.svg");
+    --icon: url("../files/icon_flower_outline.svg");
     content: "";
     display: inline-block;
     flex-shrink: 0;
