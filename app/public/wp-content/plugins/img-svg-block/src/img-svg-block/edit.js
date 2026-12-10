@@ -907,8 +907,11 @@ export default function Edit( { attributes, setAttributes } ) {
 				style={ {
 					...blockProps.style,
 					// Ein gewähltes Format gilt auch dort, wo der Block sonst die
-					// Höhe seines Elternelements übernähme (height: 100 %).
+					// Höhe seines Elternelements übernähme (height: 100 %). Die
+					// Breite wird dafür fest: in einem Flex-Container schrumpfte
+					// der Block sonst auf seinen (absolut liegenden) Inhalt -- 0.
 					aspectRatio: aspectRatio ? aspectRatio.replace( '/', ' / ' ) : imageRatio,
+					width: aspectRatio ? '100%' : undefined,
 					height: aspectRatio ? 'auto' : undefined,
 				} }
 			>

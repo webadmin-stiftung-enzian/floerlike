@@ -783,12 +783,14 @@ $fg_position = img_svg_block_focal_point_position( $fg_focal_point );
 
 // Seitenverhältnis: ein gewähltes Format (z. B. "16/9") geht vor -- mit
 // height: auto, damit es auch dort gilt, wo der Block sonst die Höhe seines
-// Elternelements übernähme (height: 100 % in style.scss). Ohne Auswahl das
-// Format des Vordergrundbilds, sonst das feste aus style.scss.
+// Elternelements übernähme (height: 100 % in style.scss), und width: 100 %:
+// in einem Flex-Container schrumpfte der Block sonst auf seinen absolut
+// liegenden Inhalt, also auf 0. Ohne Auswahl das Format des
+// Vordergrundbilds, sonst das feste aus style.scss.
 $aspect_ratio  = $attributes['aspect-ratio'] ?? '';
 $wrapper_style = '';
 if ( preg_match( '#^(\d+)/(\d+)$#', $aspect_ratio, $ratio ) && (int) $ratio[1] && (int) $ratio[2] ) {
-	$wrapper_style = sprintf( 'aspect-ratio: %d / %d; height: auto;', (int) $ratio[1], (int) $ratio[2] );
+	$wrapper_style = sprintf( 'aspect-ratio: %d / %d; width: 100%%; height: auto;', (int) $ratio[1], (int) $ratio[2] );
 } elseif ( $is_pixel_fg && $img_width && $img_height ) {
 	$wrapper_style = sprintf( 'aspect-ratio: %d / %d;', (int) $img_width, (int) $img_height );
 }
