@@ -448,6 +448,28 @@
 						"color": "var(--wp--preset--color--main-1-pistachio-dark)"
 					}
 				}
+			},
+			"core/list": {
+				"typography": {
+					"fontFamily": "neue-frutiger-world, sans-serif",
+					"fontWeight": "400",
+					"fontSize": "var(--wp--preset--font-size--normal)",
+					"lineHeight": "2.5",
+					"letterSpacing": "0.02em"
+				},
+				"spacing": {
+					"padding": {
+						"top": "1.5rem",
+						"right": "1.5rem",
+						"bottom": "1.5rem",
+						"left": "1.5rem"
+					}
+				},
+				"color": {
+					"text": "var(--wp--preset--color--main-1-pistachio-dark)",
+					"background": "var(--wp--preset--color--main-1-pistachio-ultralight)"
+				},
+				"css": "list-style: none;"
 			}
 		},
 		"spacing": {

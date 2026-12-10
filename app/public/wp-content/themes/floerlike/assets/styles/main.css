@@ -248,6 +248,20 @@ div.single-buttons-wrapper .wp-block-button>.wp-block-button__link::before {
     pointer-events: none;
 }
 
+.wp-block-list li::before {
+    --icon: url("../files/icon_flower.svg");
+    content: "";
+    display: inline-block;
+    flex-shrink: 0;
+    width: var(--icon-size, 2em);
+    height: var(--icon-size, 2em);
+    margin-inline-end: var(--icon-gap, 0.5em);
+    vertical-align: middle;
+    background-color: currentColor;
+    -webkit-mask: var(--icon) no-repeat center / contain;
+    mask: var(--icon) no-repeat center / contain;
+}
+
 .wp-block-accordion-heading.icon>.wp-block-accordion-heading__toggle::before,
 .wp-block-accordion-heading.icon>.wp-block-accordion-heading__toggle::after {
     transition: opacity 0.35s ease-in-out;
