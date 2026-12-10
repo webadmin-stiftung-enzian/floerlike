@@ -1612,8 +1612,8 @@ section.services .services-wrapper .wp-block-image img {
 
 section.feature div.wp-block-column:has(figure) {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1.75fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
 }
 
 section.feature .img-svg-block__textpath {
