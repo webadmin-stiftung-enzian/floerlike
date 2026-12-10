@@ -821,15 +821,6 @@ export default function Edit( { attributes, setAttributes } ) {
 										{ __( 'Ohne Farbauswahl behält die Grafik ihre eigenen Farben. Ein Bild (image-Tag) im SVG bleibt davon immer unberührt.', 'img-svg-block' ) }
 									</p>
 								</PanelRow>
-								<RangeControl
-									label={ __( 'Größe', 'img-svg-block' ) }
-									help={ __( '0 % = Form ist vollständig sichtbar, ohne Beschnitt. Negative Werte verkleinern, positive vergrößern die Form – vom Fokuspunkt aus.', 'img-svg-block' ) }
-									value={ fgSvgScale }
-									onChange={ ( value ) => setAttributes( { 'fg-svg-scale': value } ) }
-									min={ -200 }
-									max={ 200 }
-									step={ 1 }
-								/>
 								{ hasForegroundText && (
 									<>
 										<p className="components-base-control__help">
@@ -839,6 +830,19 @@ export default function Edit( { attributes, setAttributes } ) {
 									</>
 								) }
 							</>
+						) }
+						{ hasForeground && (
+							<RangeControl
+								label={ __( 'Größe', 'img-svg-block' ) }
+								help={ isPixelForeground
+									? __( '0 % = Bild füllt den Block. Negative Werte verkleinern, positive vergrößern das Bild – vom Fokuspunkt aus.', 'img-svg-block' )
+									: __( '0 % = Form ist vollständig sichtbar, ohne Beschnitt. Negative Werte verkleinern, positive vergrößern die Form – vom Fokuspunkt aus.', 'img-svg-block' ) }
+								value={ fgSvgScale }
+								onChange={ ( value ) => setAttributes( { 'fg-svg-scale': value } ) }
+								min={ -200 }
+								max={ 200 }
+								step={ 1 }
+							/>
 						) }
 						{ hasForeground && (
 							<PanelRow>
@@ -966,7 +970,7 @@ export default function Edit( { attributes, setAttributes } ) {
 											position: 'absolute',
 											inset: 0,
 											objectPosition: focalPointToPosition( fgFocalPoint ),
-											transform: `scale(${ counterScaleFactor( scaleToFactor( svgScale ) ) })`,
+											transform: `scale(${ counterScaleFactor( scaleToFactor( svgScale ) ) * scaleToFactor( fgSvgScale ) })`,
 											transformOrigin: focalPointToPosition( svgFocalPoint ),
 										} }
 									/>
@@ -976,7 +980,11 @@ export default function Edit( { attributes, setAttributes } ) {
 									className="img-svg-block__image"
 									src={ imgUrl }
 									alt={ imgAlt || '' }
-									style={ { objectPosition: focalPointToPosition( fgFocalPoint ) } }
+									style={ {
+										objectPosition: focalPointToPosition( fgFocalPoint ),
+										transform: `scale(${ scaleToFactor( fgSvgScale ) })`,
+										transformOrigin: focalPointToPosition( fgFocalPoint ),
+									} }
 								/>
 							)
 						) : (

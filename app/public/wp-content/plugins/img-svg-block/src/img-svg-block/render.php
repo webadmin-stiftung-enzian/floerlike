@@ -818,7 +818,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 					src="<?php echo esc_url( $img_url ); ?>"
 					<?php if ( $img_srcset ) : ?>srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $img_sizes ); ?>"<?php endif; ?>
 					alt="<?php echo esc_attr( $img_alt ); ?>"
-					style="position: absolute; inset: 0; object-position: <?php echo esc_attr( $fg_position ); ?>; transform: scale(<?php echo esc_attr( img_svg_block_counter_scale_factor( img_svg_block_scale_factor( $svg_scale ) ) ); ?>); transform-origin: <?php echo esc_attr( img_svg_block_focal_point_position( $svg_focal_point ) ); ?>;"
+					style="position: absolute; inset: 0; object-position: <?php echo esc_attr( $fg_position ); ?>; transform: scale(<?php echo esc_attr( img_svg_block_counter_scale_factor( img_svg_block_scale_factor( $svg_scale ) ) * img_svg_block_scale_factor( $fg_svg_scale ) ); ?>); transform-origin: <?php echo esc_attr( img_svg_block_focal_point_position( $svg_focal_point ) ); ?>;"
 				/>
 			</span>
 		<?php else : ?>
@@ -827,7 +827,7 @@ $wrapper_attributes = get_block_wrapper_attributes( array(
 				src="<?php echo esc_url( $img_url ); ?>"
 				<?php if ( $img_srcset ) : ?>srcset="<?php echo esc_attr( $img_srcset ); ?>" sizes="<?php echo esc_attr( $img_sizes ); ?>"<?php endif; ?>
 				alt="<?php echo esc_attr( $img_alt ); ?>"
-				style="object-position: <?php echo esc_attr( $fg_position ); ?>;"
+				style="<?php echo esc_attr( img_svg_block_fit_style( $fg_focal_point, $fg_svg_scale ) ); ?>"
 			/>
 		<?php endif; ?>
 	<?php else : ?>
