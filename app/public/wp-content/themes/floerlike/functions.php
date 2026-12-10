@@ -138,6 +138,40 @@ add_filter('render_block_data', function ($parsed_block) {
     return $parsed_block;
 });
 
+// Titel und Kurzbeschreibung lesen das globale $post. WooCommerce setzt es
+// nur für Produkte, nicht für Varianten -- sonst stünde dort der Titel der
+// Seite. Daher hier das Produkt der Variante einsetzen (nach WooCommerce,
+// Priorität 11) und danach zurücksetzen. Der Link bleibt der zur Variante.
+add_filter('render_block_context', function ($context, $parsed_block) {
+    global $post, $floerlike_previous_post;
+
+    if (
+        ! in_array($parsed_block['blockName'] ?? '', ['core/post-title', 'core/post-excerpt'], true)
+        || 'product_variation' !== get_post_type($context['postId'] ?? 0)
+    ) {
+        return $context;
+    }
+
+    $product_post = get_post(wp_get_post_parent_id($context['postId']));
+    if ($product_post) {
+        $floerlike_previous_post = $post;
+        $post = $product_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+    }
+
+    return $context;
+}, 11, 2);
+
+$floerlike_restore_post = function ($content) {
+    global $post, $floerlike_previous_post;
+    if (null !== $floerlike_previous_post) {
+        $post = $floerlike_previous_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited
+        $floerlike_previous_post = null;
+    }
+    return $content;
+};
+add_filter('render_block_core/post-title', $floerlike_restore_post);
+add_filter('render_block_core/post-excerpt', $floerlike_restore_post);
+
 // ---------------------------------------------------------------------------
 // Block "Produktbild" (woocommerce/product-image): Kreis hinter dem Bild.
 // Einstellungen im Editor: assets/js/editor-product-image-circle.js.
