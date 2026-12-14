@@ -1412,8 +1412,11 @@ section.cta .wp-block-columns>.wp-block-column {
 
 section.contact .wp-block-columns>.wp-block-column {
     flex-direction: column;
+    /* padding: 3rem 3rem 1.5rem 3rem; */
+}
+
+section.contact .wp-block-columns>.wp-block-column>div.wp-block-group {
     padding: 3rem 3rem 1.5rem 3rem;
-    /* border-radius: 1rem; */
 }
 
 section.contact .wp-block-columns>.wp-block-column figure {
