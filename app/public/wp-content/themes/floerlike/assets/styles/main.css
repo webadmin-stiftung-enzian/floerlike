@@ -1417,7 +1417,7 @@ section.contact .wp-block-columns>.wp-block-column {
 
 section.contact .wp-block-columns>.wp-block-column>div.wp-block-group {
     position: sticky;
-    top: 2rem;
+    top: 4rem;
 }
 
 section.contact .wp-block-columns>.wp-block-column figure {
