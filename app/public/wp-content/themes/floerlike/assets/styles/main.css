@@ -1909,8 +1909,8 @@ footer .footer-wrapper a:visited {
     font-weight: 300;
     letter-spacing: 0.02em;
     color: var(--wp--preset--color--main-1-pistachio-dark);
-    border-radius: 0.75rem;
-    border: 1px solid var(--wp--preset--color--main-1-pistachio-light);
+    /* border-radius: 0.75rem;
+    border: 1px solid var(--wp--preset--color--main-1-pistachio-light); */
 }
 
 .wp-block-woocommerce-cart {
@@ -2292,7 +2292,7 @@ label[for="woo-order-ext-delivery-date"] {
 /* Bestellübersicht als Kachel wie die Store-Info. */
 .wp-block-woocommerce-checkout .wp-block-woocommerce-checkout-order-summary-block {
     border-color: var(--wp--preset--color--main-1-pistachio-light);
-    border-radius: 1.5rem;
+    border-radius: 0.75rem;
 }
 
 :is(.wc-block-mini-cart__drawer, .wp-block-woocommerce-cart, .wp-block-woocommerce-checkout) .wc-block-components-totals-wrapper,
@@ -2734,6 +2734,10 @@ label[for="woo-order-ext-delivery-date"] {
 
 .woocommerce-page form .form-row-last {
     width: calc(50% - -1rem);
+}
+
+.woocommerce-cart .wp-block-post-title {
+    max-width: unset;
 }
 
 .wc-block-components-form .wc-block-components-text-input label,
