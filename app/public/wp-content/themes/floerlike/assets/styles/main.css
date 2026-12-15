@@ -1,4 +1,4 @@
-h2:not(.wc-block-mini-cart__title) {
+h2:not(.wc-block-mini-cart__title, .wp-block-woocommerce-cart-order-summary-heading-block) {
     margin-block-end: 3rem !important;
 }
 
