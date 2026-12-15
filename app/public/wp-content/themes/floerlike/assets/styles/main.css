@@ -1963,7 +1963,7 @@ footer .footer-wrapper a:visited {
     .wc-block-components-checkout-step__title,
     .wc-block-components-checkout-order-summary__title-text,
     .wc-block-cart__totals-title),
-    :is(.wp-block-woocommerce-cart) .wc-block-cart-items__header {
+    :is(.wp-block-woocommerce-cart) .wc-block-cart-items__header span{
     font-family: var(--wp--custom--heading--mittel--font-family);
     font-size: var(--wp--custom--heading--mittel--font-size);
     line-height: var(--wp--custom--heading--mittel--line-height);
