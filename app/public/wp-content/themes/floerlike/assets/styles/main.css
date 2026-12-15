@@ -1962,13 +1962,15 @@ footer .footer-wrapper a:visited {
 :is(.wc-block-mini-cart__drawer, .wp-block-woocommerce-cart, .wp-block-woocommerce-checkout) :is(.wc-block-mini-cart__title,
     .wc-block-components-checkout-step__title,
     .wc-block-components-checkout-order-summary__title-text,
-    .wc-block-cart__totals-title) {
+    .wc-block-cart__totals-title),
+    :is(.wp-block-woocommerce-cart) .wc-block-cart-items__header {
     font-family: var(--wp--custom--heading--mittel--font-family);
     font-size: var(--wp--custom--heading--mittel--font-size);
     line-height: var(--wp--custom--heading--mittel--line-height);
     letter-spacing: var(--wp--custom--heading--mittel--letter-spacing);
     color: var(--wp--preset--color--main-1-pistachio-dark);
     text-transform: none;
+    font-weight: 300;
 }
 
 /* Produktname: "Klein" wie in den Produktkarten, ohne Unterstrich. */
@@ -1981,11 +1983,11 @@ footer .footer-wrapper a:visited {
 }
 
 /* Kopf der Tabelle im Warenkorb ("PRODUKT", "SUMME"): klein in Mono. */
-:is(.wp-block-woocommerce-cart) .wc-block-cart-items__header {
+/* :is(.wp-block-woocommerce-cart) .wc-block-cart-items__header {
     font-family: var(--wp--preset--font-family--neue-montreal-mono);
     font-size: var(--wp--preset--font-size--s);
     letter-spacing: 0.0125em;
-}
+} */
 
 /* ---------------------------------------------------------------------------
    Preise: Montreal Mono wie auf der Produktseite
